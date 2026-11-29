@@ -48,7 +48,7 @@
       font: 400 1rem/1.65 'Inter', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    img, video { display: block; max-width: 100%; }
+    img, video { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
     h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
     p { margin: 0; text-wrap: pretty; }
@@ -165,8 +165,9 @@
     .feature-in { display: grid; grid-template-columns: 1fr; gap: 2rem; padding: clamp(1.5rem, 4cqi, 3rem); }
     @container (min-width: 760px) {
       .feature-in { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; }
-      .feature.flip .media { order: -1; }
     }
+    .feature-in > .media { order: -1; }
+    @container (min-width: 760px) { .feature-in > .media { order: 0; } .feature.flip .feature-in > .media { order: -1; } }
     .feature .tag { color: var(--tint); }
     .feature h3 { font-size: clamp(1.8rem, 5cqi, 2.8rem); margin: .5rem 0 1rem; }
     .feature .copy > p { color: var(--muted); max-width: 36rem; }
@@ -174,7 +175,7 @@
     .checks li { display: flex; gap: .7rem; align-items: baseline; font-size: .95rem; }
     .checks li::before { content: "→"; font-family: var(--mono); color: var(--tint); }
     @container (min-width: 520px) { .checks { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; } }
-    .stats { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1.6rem 0; padding: 1.1rem 0; border-block: 1px solid var(--line); }
+    .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.5rem 2rem; margin: 1.6rem 0; padding: 1.1rem 0; border-block: 1px solid var(--line); }
     .stats b { display: block; font: 700 1.6rem/1 var(--display); color: var(--text); }
     .stats span { color: var(--faint); font-family: var(--mono); font-size: .72rem; }
     .pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.2rem 0 1.6rem; }
@@ -334,14 +335,14 @@
     <div class="status" aria-label="Systems I built and run">
       <div class="status-bar"><i></i><i></i><i></i><span>~/howe-digital $ status</span></div>
       <ul>
-        <li data-ping="https://thehoweranchregistration.com/">
-          <span class="dot" aria-hidden="true"></span>
-          <a href="https://thehoweranchregistration.com/" target="_blank" rel="noopener">thehoweranchregistration.com<span class="what">booking + payments · in production</span></a>
-          <span class="ms">…</span>
-        </li>
         <li data-ping="https://406kaplow.com/">
           <span class="dot" aria-hidden="true"></span>
           <a href="https://406kaplow.com/" target="_blank" rel="noopener">406kaplow.com<span class="what">flathead snow board · 3D map</span></a>
+          <span class="ms">…</span>
+        </li>
+        <li data-ping="https://thehoweranchregistration.com/">
+          <span class="dot" aria-hidden="true"></span>
+          <a href="https://thehoweranchregistration.com/" target="_blank" rel="noopener">thehoweranchregistration.com<span class="what">booking + payments · in production</span></a>
           <span class="ms">…</span>
         </li>
         <li data-ping="https://demo.howedigitalsystems.com/">
@@ -366,11 +367,34 @@
       <p>Not mockups. Open any of them on your phone.</p>
     </div>
 
-    <!-- HOWE RANCH -->
-    <article class="feature ranch reveal">
+    <!-- KAPLOW -->
+    <article class="feature kaplow reveal">
       <div class="feature-in">
         <div class="copy">
-          <span class="tag mono">01 · Flagship</span>
+          <span class="tag mono">01 · For the valley</span>
+          <h3>406 KAPLOW!</h3>
+          <p class="slogan">Snowed in? <span>Not anymore, sucker.</span></p>
+          <p>A free board I built for the Flathead that connects people who are snowed in with people who plow and shovel. Plows show up on a 3D map made from real elevation and road data, drivers design their own badge and sign in with an emailed link, and approved drivers get an email when a driveway is posted in their town. The mascot is Gary. Gary is a snow berm.</p>
+          <div class="pills">
+            <span class="pill">Python / Flask</span><span class="pill">PostgreSQL</span><span class="pill">Three.js</span><span class="pill">Real elevation data</span><span class="pill">Magic-link sign in</span><span class="pill">Docker</span><span class="pill">Cloudflare Tunnel</span>
+          </div>
+          <div class="row">
+            <a class="btn btn-primary" href="https://406kaplow.com/" target="_blank" rel="noopener">Go to 406kaplow.com <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </div>
+        <div class="media">
+          <div class="phone">
+            <video src="static/media/kaplow-loop.mp4" poster="static/media/kaplow-poster.jpg" muted loop playsinline preload="none" aria-label="406 KAPLOW! promo: Gary, the 3D Flathead map and the plow picker"></video>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- HOWE RANCH -->
+    <article class="feature ranch flip reveal">
+      <div class="feature-in">
+        <div class="copy">
+          <span class="tag mono">02 · The flagship</span>
           <h3>The Howe Ranch booking platform</h3>
           <p>The registration and ticketing system for a Kalispell agritourism ranch. I've been building it since 2024 and it runs the business: guests pick an experience, choose a date and time, pay online, sign their waiver, and get their confirmation and reminders without anyone picking up the phone.</p>
           <ul class="checks">
@@ -397,30 +421,10 @@
           </div>
         </div>
         <div class="media">
-          <img src="static/media/hr-phones.webp" alt="The Howe Ranch booking site on three phones: experience list, event page and date picker" width="1000" height="625" loading="lazy">
-        </div>
-      </div>
-    </article>
-
-    <!-- KAPLOW -->
-    <article class="feature kaplow flip reveal">
-      <div class="feature-in">
-        <div class="copy">
-          <span class="tag mono">02 · For the valley</span>
-          <h3>406 KAPLOW!</h3>
-          <p class="slogan">Snowed in? <span>Not anymore, sucker.</span></p>
-          <p>A free board I built for the Flathead that connects people who are snowed in with people who plow and shovel. Plows show up on a 3D map made from real elevation and road data, drivers design their own badge and sign in with an emailed link, and approved drivers get an email when a driveway is posted in their town. The mascot is Gary. Gary is a snow berm.</p>
-          <div class="pills">
-            <span class="pill">Python / Flask</span><span class="pill">PostgreSQL</span><span class="pill">Three.js</span><span class="pill">Real elevation data</span><span class="pill">Magic-link sign in</span><span class="pill">Docker</span><span class="pill">Cloudflare Tunnel</span>
-          </div>
-          <div class="row">
-            <a class="btn btn-primary" href="https://406kaplow.com/" target="_blank" rel="noopener">Go to 406kaplow.com <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
-          </div>
-        </div>
-        <div class="media">
-          <div class="phone">
-            <video src="static/media/kaplow-loop.mp4" poster="static/media/kaplow-poster.jpg" muted loop playsinline preload="none" aria-label="406 KAPLOW! promo: Gary, the 3D Flathead map and the plow picker"></video>
-          </div>
+          <picture>
+            <source media="(max-width: 700px)" srcset="static/media/hr-phone-mobile.webp" width="480" height="750">
+            <img src="static/media/hr-phones.webp" alt="The Howe Ranch booking site on phones: experience list, event page and date picker" width="1000" height="625" loading="lazy">
+          </picture>
         </div>
       </div>
     </article>
